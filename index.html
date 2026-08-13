@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Computing and Superintelligence: A Research Perspective</title>
+<style>
+  :root {
+    --navy: #1F2A44;
+    --accent: #5A3E8C;
+    --grey: #595959;
+    --light: #F0EDF7;
+    --link: #2255AA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, Cambria, "Times New Roman", serif;
+    color: #1a1a1a;
+    background: #ffffff;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    line-height: 1.65;
+  }
+  header.page-header {
+    text-align: right;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--grey);
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+  h1.title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 1.95rem;
+    color: var(--navy);
+    margin: 0 0 6px;
+    letter-spacing: 0.005em;
+  }
+  p.subtitle {
+    color: var(--accent);
+    font-style: italic;
+    font-size: 1.02rem;
+    margin: 0 0 22px;
+  }
+  .abstract {
+    background: var(--light);
+    border: 1px solid var(--navy);
+    padding: 18px 20px;
+    margin-bottom: 30px;
+    font-size: 0.92rem;
+  }
+  .abstract .label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.06em;
+    margin-right: 6px;
+  }
+  h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--navy);
+    font-size: 1.26rem;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 6px;
+    margin-top: 42px;
+    margin-bottom: 14px;
+  }
+  p { margin: 0 0 14px; text-align: justify; }
+  ul { margin: 0 0 18px; padding-left: 0; list-style: none; }
+  li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  li::before {
+    content: "•";
+    color: var(--accent);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+  }
+  sup {
+    font-size: 0.68em;
+    color: var(--grey);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  sup a { color: var(--grey); text-decoration: none; }
+  sup a:hover { text-decoration: underline; }
+  .caption {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--grey);
+    margin: 4px 0 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 26px;
+    font-size: 0.83rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  thead th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+  }
+  tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e2e2e2;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #fafafa; }
+  td.label { font-weight: 700; white-space: nowrap; }
+  .callout {
+    background: #FBF6EC;
+    border: 1px solid #D8C68A;
+    border-left: 4px solid #B9922E;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 0.9rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  .callout .callabel {
+    font-weight: 700;
+    color: #8A6D1E;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  footer.sources {
+    margin-top: 50px;
+    border-top: 2px solid var(--navy);
+    padding-top: 16px;
+  }
+  footer.sources h2 { margin-top: 0; }
+  footer.sources ol {
+    padding-left: 22px;
+    font-size: 0.82rem;
+    color: var(--grey);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  footer.sources li { padding-left: 0; margin-bottom: 9px; text-align: left; }
+  footer.sources li::before { content: none; }
+  footer.sources a { color: var(--link); text-decoration: underline; }
+  .page-footer {
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--grey);
+    font-size: 0.75rem;
+    margin-top: 44px;
+  }
+  @media (max-width: 640px) {
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    tbody td { border: none; padding: 4px 0; }
+    tbody tr { padding: 12px 0; border-bottom: 1px solid #e2e2e2; }
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">Quantum Computing and Superintelligence — A Research Perspective</header>
+
+<h1 class="title">QUANTUM COMPUTING AND SUPERINTELLIGENCE: CONVERGENCE, SUBSTRATE, AND OPEN PROBLEMS</h1>
+<p class="subtitle">A research-level assessment of where quantum computation actually intersects the pursuit of superintelligent AI — prepared for researchers in quantum computing, quantum information science, and AI — August 2026</p>
+
+<div class="abstract">
+<span class="label">ABSTRACT</span><em>We assess, at research level, whether quantum computing constitutes a computational substrate for superintelligence in the sense that photonic computing has been argued to (see our companion brief, <code>superintelligence-research-brief</code>). We find the evidence does not currently support that claim. The well-evidenced causal arrow at present runs from AI to quantum computing, not the reverse: a 28-author, NVIDIA-led Nature Communications review (Alexeev, Aspuru-Guzik et al., 2025) documents AI now accelerating error-correction code discovery, circuit design, and hardware calibration across the quantum stack, while quantum-for-AI results remain proof-of-concept scale. We trace the quantum machine learning research program from its theoretical origins (Harrow-Hassidim-Lloyd, 2009; Lloyd, Mohseni & Rebentrost, 2013) through the field's defining corrective episode — Tang's 2018 dequantization of the quantum recommendation algorithm, which showed a comparable classical algorithm existed all along and undercut a wide class of claimed exponential speedups built on the same data-access assumptions. We review the one class of rigorously proven quantum speedup in supervised learning (Liu, Arunachalam & Temme, Nature Physics, 2021), noting it applies to an artificially constructed problem on hardware that does not yet exist at the required scale. We then examine the field's genuine near-term commercial activity — Quantinuum's quantum transformer and RNN architectures, D-Wave's quantum-annealing offload for generative-model training — and locate where a narrow, real connection to AI capability might plausibly emerge before frontier-relevant fault-tolerant hardware arrives. Fourteen sources are cited, all traceable to peer-reviewed literature, arXiv preprints, or named first-party technical announcements.</em>
+</div>
+
+<h2>1. Framing the Question: Is Quantum Computing a Superintelligence Substrate?</h2>
+<p>Bostrom's speed superintelligence — a system executing standard cognition at radically higher throughput — is fundamentally a hardware question: what computational substrate can execute learning and inference faster, or at lower energy cost per operation, than current electronic digital processors.<sup>[<a href="#src-1">1</a>]</sup> Our companion brief argues photonic computing has moved from thought experiment to a funded, peer-reviewed, increasingly commercialized answer to that question, with a documented academic-to-commercial pipeline inside eight years. This piece asks the same structural question of quantum computing, and reaches a different, more cautious conclusion.</p>
+<p>The honest starting point, established by the field's own most recent and most comprehensive review, is that the relationship currently runs backward from how popular narratives frame it. Alexeev, Aspuru-Guzik and 26 coauthors — drawing on NVIDIA, Argonne National Laboratory, the University of Oxford, the University of Toronto, the Perimeter Institute, and other institutions — published a peer-reviewed review in December 2025 arguing that classical AI is now accelerating quantum computing's own development across essentially every layer of the quantum stack, from device calibration to algorithm design, precisely because "the counterintuitive nature and high-dimensional mathematics of quantum computing make it a prime candidate for AI's data-driven learning capabilities."<sup>[<a href="#src-1">1</a>]</sup> They are explicit that this is a complementary relationship, not a substitute for quantum hardware — but the direction of the strongest currently demonstrated effect is AI improving quantum computers, not quantum computers improving AI.</p>
+
+<h2>2. The Dominant, Demonstrated Direction: AI-for-Quantum</h2>
+<p>The Alexeev/Aspuru-Guzik review catalogs specific, named systems already in use: GPT-QE, a transformer-based system for generating candidate quantum circuits; AlphaTensor-Quantum, a DeepMind reinforcement-learning system applied to gate decomposition; and graph neural networks used to transfer learned parameters across related quantum computing tasks, reducing the calibration cost of each new device generation.<sup>[<a href="#src-2">2</a>]</sup> The review is candid about scale: moving quantum error-correcting codes from distance-9 to distance-25 — a jump plausibly required en route to fault tolerance — could require on the order of 10<sup>13</sup> to 10<sup>14</sup> training examples, an exponential scaling wall that is itself a serious open problem for the AI-for-quantum program, not just the reverse direction.<sup>[<a href="#src-2">2</a>]</sup></p>
+<p>This matters for a superintelligence framing specifically because it inverts the substrate logic used for photonics. Photonic computing's relevance to speed superintelligence rests on photonic hardware directly executing AI workloads faster. Quantum computing's most rigorously demonstrated 2024–2025 relevance to AI runs the other way: AI is a tool for quantum engineering, not (yet) quantum computing being a faster engine for AI. Any argument that quantum computing is a superintelligence substrate has to clear this asymmetry first.</p>
+
+<h2>3. The Reverse Direction: Quantum Machine Learning's Theoretical Origins</h2>
+<p>The quantum-for-AI research program is older than its current commercial framing suggests. Harrow, Hassidim and Lloyd's 2009 algorithm (HHL) for solving systems of linear equations demonstrated an exponential speedup over the best known classical methods under specific conditions, and became the linear-algebra primitive underlying a wave of subsequent proposed quantum machine learning algorithms.<sup>[<a href="#src-3">3</a>]</sup> Lloyd, Mohseni and Rebentrost's 2013 paper built directly on this foundation, proposing quantum algorithms for clustering, principal component analysis, and support vector machines with claimed exponential speedups over classical counterparts.<sup>[<a href="#src-4">4</a>]</sup> Schuld and Petruccione's 2021 text <em>Machine Learning with Quantum Computers</em> subsequently formalized quantum machine learning as a coherent field of study, systematizing these and later results for a technical readership.<sup>[<a href="#src-5">5</a>]</sup></p>
+<p>It is important for a research audience specifically to understand what these early results actually proved and what they assumed. HHL-derived speedups are conditional on efficient quantum access to the input data — typically a quantum random access memory (QRAM) able to load classical data into superposition in time logarithmic in its size. That assumption does the load-bearing work in the claimed exponential speedup, and it is precisely the assumption the field's next major result would show was doing more work than anyone had checked.</p>
+
+<h2>4. The Field's Corrective Episode: Dequantization</h2>
+<p>In 2018, then-graduate-student Ewin Tang set out to prove no classical algorithm could match the exponential speedup claimed for a quantum recommendation-system algorithm (Kerenidis &amp; Prakash, 2016) — and instead proved the opposite: a classical algorithm exists with only polynomially worse (not exponentially worse) scaling, under the same sampling-and-query data-access model the quantum algorithm assumed.<sup>[<a href="#src-6">6</a>]</sup> The technique, subsequently named "dequantization," was then applied by Tang and others to a wider family of QML algorithms built on the same HHL-style linear-algebra primitives, showing several other claimed exponential speedups — including some built on the 2013 Lloyd/Mohseni/Rebentrost framework — collapsed to comparable classical performance once the same data-access assumptions were examined classically rather than assumed to require quantum hardware.<sup>[<a href="#src-6">6</a>]</sup></p>
+<p>This is the field's single most important corrective result for a research audience assessing quantum-AI claims, for the same reason LeCun's and Chollet's dissents matter for assessing LLM-scaling claims in our companion brief: it is a case where the field's own most rigorous internal check overturned a widely circulated speedup narrative, rather than a case of outside skepticism. Any current claim of quantum advantage in machine learning should specify, explicitly, whether it has been checked against a dequantization attempt — and if not, treat it as provisional.</p>
+
+<h2>5. The One Rigorously Proven Speedup — and Its Limits</h2>
+<p>The corrective is not that no quantum speedup in machine learning is real. Liu, Arunachalam and Temme (Nature Physics, 2021) constructed a specific binary classification problem and proved — not merely demonstrated empirically, but proved, conditional on the widely believed hardness of the discrete logarithm problem — that no classical learner can classify their constructed dataset better than random guessing by more than an inverse-polynomial margin, while a quantum kernel method can.<sup>[<a href="#src-7">7</a>]</sup> This is, to our knowledge, the field's clearest example of a rigorous, end-to-end, provable quantum machine learning speed-up as of this writing.</p>
+<p>The limits are equally precise and worth stating plainly for a technical audience: the result applies to a problem constructed specifically to admit this proof, not to any naturally occurring dataset; it requires fault-tolerant quantum hardware to implement the necessary parameterized unitary circuits, which does not yet exist at relevant scale; and it rests on an unproven (if widely believed) cryptographic hardness assumption. It demonstrates that quantum speedups in learning are mathematically possible in principle — a meaningful and non-obvious fact — without demonstrating that any such speedup is currently available for a task a researcher or practitioner actually has.</p>
+
+<h2>6. Where Quantum-AI Convergence Is Real Today</h2>
+<p class="caption">Table 1. Quantum-for-AI approaches — proposed mechanism, demonstrated scale, and verified status as of August 2026.</p>
+<table>
+  <thead><tr><th>Approach</th><th>Proposed mechanism</th><th>Demonstrated scale</th><th>Verified status</th></tr></thead>
+  <tbody>
+    <tr><td class="label" data-label="Approach">HHL algorithm (2009)</td><td data-label="Mechanism">Exponential speedup solving linear systems; basis for later QML algorithms</td><td data-label="Scale">Small circuit demonstrations</td><td data-label="Status">Speedup conditional on QRAM-style data access most real datasets lack. <sup>[<a href="#src-3">3</a>]</sup></td></tr>
+    <tr><td class="label" data-label="Approach">Lloyd/Mohseni/Rebentrost QML (2013)</td><td data-label="Mechanism">Quantum PCA, clustering, SVM via HHL-style primitives</td><td data-label="Scale">Theoretical proposal</td><td data-label="Status">Several underlying primitives subsequently dequantized. <sup>[<a href="#src-4">4</a>,<a href="#src-6">6</a>]</sup></td></tr>
+    <tr><td class="label" data-label="Approach">Quantum recommendation algorithm (2016)</td><td data-label="Mechanism">Claimed exponential speedup for recommendation systems</td><td data-label="Scale">Theoretical</td><td data-label="Status">Dequantized by Tang (2018) — comparable classical algorithm found. <sup>[<a href="#src-6">6</a>]</sup></td></tr>
+    <tr><td class="label" data-label="Approach">Quantinuum Quixer / quantum RNNs / word embeddings</td><td data-label="Mechanism">Quantum transformer and recurrent architectures on real NLP tasks</td><td data-label="Scale">4-qubit RNN; small-scale transformer demos</td><td data-label="Status">Matches, has not been shown to exceed, classical baselines at demonstrated scale. <sup>[<a href="#src-8">8</a>]</sup></td></tr>
+    <tr><td class="label" data-label="Approach">D-Wave quantum-annealing RBM training (2025)</td><td data-label="Mechanism">Offload restricted Boltzmann machine training to a quantum annealer via a PyTorch integration</td><td data-label="Scale">Commercial pilot (incl. a Japan Tobacco pharmaceutical partnership)</td><td data-label="Status">Vendor-reported to outperform classical training in specific pilots; not yet independently peer-reviewed at time of writing. <sup>[<a href="#src-9">9</a>]</sup></td></tr>
+    <tr><td class="label" data-label="Approach">Liu, Arunachalam &amp; Temme kernel method (2021)</td><td data-label="Mechanism">Rigorously proven speedup on a constructed classification problem</td><td data-label="Scale">Theoretical; requires fault-tolerant hardware</td><td data-label="Status">Only mathematically rigorous, provable QML speedup identified to date; not applicable to real-world data. <sup>[<a href="#src-7">7</a>]</sup></td></tr>
+  </tbody>
+</table>
+<p>Two rows deserve emphasis for a researcher weighing the superintelligence framing specifically. First, D-Wave's restricted Boltzmann machine offload is the most concrete near-term commercial instance of quantum hardware inside an AI training loop today — but RBMs are a comparatively narrow, older class of generative model, not the transformer-based architectures underlying frontier LLMs, so this result should not be read as evidence of a path to accelerating frontier-scale training.<sup>[<a href="#src-9">9</a>]</sup> Second, the Quantinuum results are genuine, peer-adjacent engineering achievements — a functioning quantum transformer is not nothing — but at 4 to 56 qubits they are far below any scale where "faster than classical" claims have been tested, let alone confirmed.<sup>[<a href="#src-8">8</a>]</sup></p>
+
+<div class="callout"><span class="callabel">A note on hardware timelines</span>Preskill's "megaquop" framing — machines executing on the order of a million reliable quantum operations, the milestone he has proposed as the successor to the NISQ era — is itself still an open target, with no committed timeline in his own public remarks beyond describing quantum computing as being in "the early days."<sup>[<a href="#src-10">10</a>,<a href="#src-11">11</a>]</sup> The two most concrete recent hardware-maturity data points — Google's December 2024 demonstration that logical error rates can fall as an encoded array scales up rather than compound, and IBM's public roadmap targeting a 200-logical-qubit fault-tolerant system by 2029 — are both encouraging and still describe systems many orders of magnitude short of megaquop scale.<sup>[<a href="#src-13">13</a>,<a href="#src-14">14</a>]</sup> A million reliable operations is itself orders of magnitude short of the operation counts involved in training a frontier-scale model. Any claim that quantum hardware will accelerate frontier AI training on a near-term timeline should be read against this gap explicitly.</div>
+
+<h2>7. Adjacent but Distinct: Post-Quantum Cryptography and AI Security</h2>
+<p>One genuine, near-term intersection of quantum computing and AI infrastructure is defensive rather than capability-enhancing. NIST finalized its first three post-quantum encryption standards in August 2024, motivated by the "harvest now, decrypt later" threat: adversaries recording encrypted data today against the day a sufficiently capable quantum computer can break it.<sup>[<a href="#src-12">12</a>]</sup> This is directly relevant to securing frontier AI infrastructure — model weights, training data, API traffic — but it is a statement about protecting AI systems from a future quantum threat, not a mechanism by which quantum computing makes AI systems more capable. Conflating the two — as some popular coverage does — overstates the current AI-capability relevance of quantum computing while understating its genuine, already-active relevance to AI security posture.</p>
+
+<h2>8. Synthesis</h2>
+<p>The evidence reviewed here does not support treating quantum computing as a superintelligence substrate in the sense our companion brief argues photonic computing has become. The best-evidenced causal direction in 2025–2026 runs from AI to quantum computing: a peer-reviewed, 28-author review documents AI accelerating quantum error correction, circuit design, and calibration, while itself facing steep data-scaling walls.<sup>[<a href="#src-1">1</a>,<a href="#src-2">2</a>]</sup> The reverse direction — quantum computing accelerating AI — has a genuine theoretical foundation (HHL; Lloyd, Mohseni &amp; Rebentrost) and one rigorously proven, if narrowly scoped and hardware-inaccessible, speedup (Liu, Arunachalam &amp; Temme).<sup>[<a href="#src-3">3</a>,<a href="#src-4">4</a>,<a href="#src-7">7</a>]</sup> Between those two poles sits the field's own most important discipline against overclaiming — dequantization — which has already collapsed a meaningful fraction of the field's earlier exponential-speedup claims once checked rigorously.<sup>[<a href="#src-6">6</a>]</sup> Near-term commercial activity (Quantinuum's small-scale quantum transformers and RNNs, D-Wave's annealing-based generative-model training offload) is real, but operates at a scale and on a model class well short of frontier AI training.<sup>[<a href="#src-8">8</a>,<a href="#src-9">9</a>]</sup> None of this rules out a future genuine connection between quantum computation and superintelligence-relevant AI capability — it means, at research-appropriate precision, that the connection is not yet established, and that researchers evaluating it should apply the same standard the field applied to itself in 2018: check whether the claimed speedup survives an attempt to dequantize it.</p>
+
+<footer class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li id="src-1">Alexeev, Y., Aspuru-Guzik, A. et al. (2025) — &ldquo;Artificial Intelligence for Quantum Computing,&rdquo; <em>Nature Communications</em> 16, 10829 (Dec 2, 2025) — <a href="https://www.nature.com/articles/s41467-025-65836-3" target="_blank" rel="noopener">nature.com</a></li>
+    <li id="src-2">The Quantum Insider — &ldquo;AI in Quantum Computing: Why Researchers Say It's Key&rdquo; (Dec 3, 2025) — <a href="https://thequantuminsider.com/2025/12/03/ai-is-emerging-as-quantum-computings-missing-ingredient-nvidia-led-research-team-asserts/" target="_blank" rel="noopener">thequantuminsider.com</a></li>
+    <li id="src-3">Harrow, A. W., Hassidim, A. &amp; Lloyd, S. (2009) — &ldquo;Quantum Algorithm for Linear Systems of Equations&rdquo; (HHL algorithm) — <a href="https://en.wikipedia.org/wiki/HHL_algorithm" target="_blank" rel="noopener">en.wikipedia.org/wiki/HHL_algorithm</a></li>
+    <li id="src-4">Lloyd, S., Mohseni, M. &amp; Rebentrost, P. (2013) — &ldquo;Quantum Algorithms for Supervised and Unsupervised Machine Learning,&rdquo; arXiv:1307.0411 — <a href="https://arxiv.org/abs/1307.0411" target="_blank" rel="noopener">arxiv.org/abs/1307.0411</a></li>
+    <li id="src-5">Schuld, M. &amp; Petruccione, F. (2021) — <em>Machine Learning with Quantum Computers</em>, Springer — <a href="https://link.springer.com/book/10.1007/978-3-030-83098-4" target="_blank" rel="noopener">link.springer.com</a></li>
+    <li id="src-6">Tang, E. (2018) — &ldquo;A Quantum-Inspired Classical Algorithm for Recommendation Systems,&rdquo; arXiv:1807.04271 — <a href="https://arxiv.org/abs/1807.04271" target="_blank" rel="noopener">arxiv.org/abs/1807.04271</a></li>
+    <li id="src-7">Liu, Y., Arunachalam, S. &amp; Temme, K. (2021) — &ldquo;A Rigorous and Robust Quantum Speed-Up in Supervised Machine Learning,&rdquo; <em>Nature Physics</em> — <a href="https://www.nature.com/articles/s41567-021-01287-z" target="_blank" rel="noopener">nature.com</a></li>
+    <li id="src-8">Quantinuum — &ldquo;Quantum Computers Will Make AI Better&rdquo; — <a href="https://www.quantinuum.com/blog/quantum-computers-will-make-ai-better" target="_blank" rel="noopener">quantinuum.com</a></li>
+    <li id="src-9">SiliconANGLE — &ldquo;D-Wave Releases Open-Source Toolkit to Integrate Quantum Computing into AI Training&rdquo; (Aug 4, 2025) — <a href="https://siliconangle.com/2025/08/04/d-wave-releases-open-source-toolkit-integrate-quantum-computing-ai-training/" target="_blank" rel="noopener">siliconangle.com</a></li>
+    <li id="src-10">Preskill, J. (2018) — &ldquo;Quantum Computing in the NISQ Era and Beyond,&rdquo; arXiv:1801.00862 — <a href="https://arxiv.org/abs/1801.00862" target="_blank" rel="noopener">arxiv.org/abs/1801.00862</a></li>
+    <li id="src-11">HPCwire — &ldquo;Move Aside NISQ — John Preskill Sets New Quantum Target: the Megaquop Machine&rdquo; (Dec 16, 2024) — <a href="https://www.hpcwire.com/2024/12/16/move-aside-nisq-john-preskill-sets-new-quantum-target-the-megaquop-machine/" target="_blank" rel="noopener">hpcwire.com</a></li>
+    <li id="src-12">NIST — &ldquo;NIST Releases First 3 Finalized Post-Quantum Encryption Standards&rdquo; (Aug 13, 2024) — <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener">nist.gov</a></li>
+    <li id="src-13">Google — &ldquo;Meet Willow, Our State-of-the-Art Quantum Chip&rdquo; (Dec 9, 2024) — cited for below-threshold error correction as hardware-maturity context — <a href="https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/" target="_blank" rel="noopener">blog.google</a></li>
+    <li id="src-14">IBM Quantum — &ldquo;IBM Lays Out Clear Path to Fault-Tolerant Quantum Computing&rdquo; — cited for fault-tolerant hardware roadmap context — <a href="https://www.ibm.com/quantum/blog/large-scale-ftqc" target="_blank" rel="noopener">ibm.com/quantum/blog</a></li>
+  </ol>
+</footer>
+
+<div class="page-footer">Quantum Computing and Superintelligence — A Research Perspective · Prepared August 2026</div>
+
+</body>
+</html>
